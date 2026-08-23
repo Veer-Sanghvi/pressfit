@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pressfit"
+version = "0.1.0"
+description = "ISO 286 limits and fits, table-verified, zero dependencies. pressfit H7/g6 25"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Veer Sanghvi" }]
+requires-python = ">=3.9"
+keywords = ["ISO 286", "limits and fits", "tolerances", "mechanical engineering",
+            "press fit", "clearance", "GD&T", "machining"]
+classifiers = [
+    "Intended Audience :: Manufacturing",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering",
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+
+[project.urls]
+Homepage = "https://github.com/Veer-Sanghvi/pressfit"
+Issues = "https://github.com/Veer-Sanghvi/pressfit/issues"
+
+[project.scripts]
+pressfit = "pressfit.cli:main"
