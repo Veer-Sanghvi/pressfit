@@ -1,0 +1,29 @@
+{
+  "generated_by": "pressfit 0.1.0, assets/readme/build.py",
+  "spec": "25 H7/g6",
+  "size_mm": 25.0,
+  "kind": "clearance",
+  "meaning": "sliding fit: moves freely by hand, locates closely",
+  "hole": {
+    "es_um": 21,
+    "ei_um": 0,
+    "limits_mm": [
+      25.0,
+      25.021
+    ]
+  },
+  "shaft": {
+    "es_um": -7,
+    "ei_um": -20,
+    "limits_mm": [
+      24.98,
+      24.993
+    ]
+  },
+  "clearance_um": [
+    7,
+    41
+  ],
+  "result": "clearance 7 to 41 um",
+  "version": "0.1.0"
+}

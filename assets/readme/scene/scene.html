@@ -1,0 +1,269 @@
+<!doctype html>
+<!-- Source scene for ../banner.png (1280x400). Render: node render.js
+     A half-sectioned steel bearing housing with a stepped shaft through its
+     bore, the ISO 286 tolerance zones of the fit drawn exaggerated on the
+     section plane, and drawing-style callouts. Every number on the sheet is
+     read from fit-data.json, which assets/readme/build.py writes by running
+     pressfit; nothing here is typed by hand. three.js 0.160.0 is pinned from
+     jsdelivr, so regenerating needs the network once. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>pressfit banner</title>
+<style>
+@font-face{font-family:"Inter"; font-weight:100 900; src:url("fonts/inter-latin.woff2") format("woff2");}
+@font-face{font-family:"JetBrains Mono"; font-weight:100 800; src:url("fonts/jetbrains-mono-latin.woff2") format("woff2");}
+html,body{margin:0; background:#0B0B0C;}
+body{width:1280px; height:400px; overflow:hidden; position:relative; color:#fff; font-family:"Inter",system-ui,sans-serif; -webkit-font-smoothing:antialiased;}
+#host{position:absolute; inset:0;
+  background:
+    radial-gradient(50% 80% at 56% 55%, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%),
+    radial-gradient(30% 30% at 58% 95%, rgba(198,244,50,0.07) 0%, rgba(198,244,50,0) 100%),
+    #0B0B0C;}
+canvas{position:absolute; inset:0; width:100%; height:100%;}
+.mono{font-family:"JetBrains Mono",monospace;}
+/* drawing sheet border with zone ticks */
+.sheet{position:absolute; inset:14px; border:1px solid rgba(255,255,255,0.14); pointer-events:none;}
+.sheet i{position:absolute; background:rgba(255,255,255,0.14);}
+.copy{position:absolute; left:44px; top:40px; width:400px;}
+.kicker{font-family:"JetBrains Mono",monospace; font-size:12.5px; letter-spacing:0.12em; text-transform:uppercase; color:#C6F432; font-weight:700; margin:0 0 14px; display:flex; align-items:center; gap:12px;}
+.kicker::before{content:""; width:26px; height:2px; background:#C6F432;}
+h1{font-size:58px; line-height:1; letter-spacing:-0.03em; font-weight:700; margin:0 0 14px;}
+.sub{font-size:17px; color:#A3A3A6; margin:0 0 22px; line-height:1.4; width:330px;}
+.cmd{font-family:"JetBrains Mono",monospace; font-size:14px; color:#A3A3A6; margin:0; display:flex; gap:14px; align-items:center;}
+.cmd b{color:#fff; font-weight:500; background:#141415; border:1px solid #2A2A2D; border-radius:3px; padding:5px 10px;}
+/* overlay: leaders, dimension line, tags */
+.ov{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible;}
+.ov line, .ov path{stroke:rgba(255,255,255,0.62); stroke-width:1; fill:none;}
+.ov .dim{stroke:#fff;}
+.ov circle{fill:#0B0B0C; stroke:#C6F432; stroke-width:1.5;}
+.ov text{font-family:"JetBrains Mono",monospace; fill:#fff; font-size:13px;}
+.ov .arrow{fill:#fff; stroke:none;}
+.tag{position:absolute; font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:0.03em; color:#A3A3A6;
+  background:rgba(11,11,12,0.72); border:1px solid #2A2A2D; border-radius:3px; padding:5px 10px; font-variant-numeric:tabular-nums; line-height:1.35; white-space:pre;}
+.tag span{color:#C6F432; font-weight:700; margin-right:10px;}
+.tag b{color:#fff; font-weight:500;}
+.tag small{display:block; font-size:11px; color:#A3A3A6;}
+.note{position:absolute; font-family:"JetBrains Mono",monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#C6F432; opacity:.9;}
+/* title block, bottom right, like a drawing sheet */
+.tb{position:absolute; right:14px; bottom:14px; border-left:1px solid rgba(255,255,255,0.3); border-top:1px solid rgba(255,255,255,0.3); background:rgba(11,11,12,0.86); font-family:"JetBrains Mono",monospace; font-size:10.5px; color:#A3A3A6; display:grid; grid-template-columns:auto auto auto; }
+.tb div{padding:5px 12px 6px; border-right:1px solid rgba(255,255,255,0.14); border-bottom:1px solid rgba(255,255,255,0.14); min-width:92px;}
+.tb div:nth-child(3n){border-right:none;}
+.tb div:nth-last-child(-n+3){border-bottom:none;}
+.tb small{display:block; font-size:9px; letter-spacing:0.1em; text-transform:uppercase; color:#8A8A8D; margin-bottom:2px;}
+.tb b{color:#fff; font-weight:500; white-space:nowrap;}
+.tb .wide{grid-column:span 2;}
+.tb .lime b{color:#C6F432; font-weight:700;}
+</style>
+</head>
+<body>
+<div id="host"><canvas></canvas></div>
+<div class="sheet"><i style="left:-1px;top:33%;width:6px;height:1px"></i><i style="left:-1px;top:66%;width:6px;height:1px"></i><i style="right:-1px;top:33%;width:6px;height:1px"></i><i style="right:-1px;top:66%;width:6px;height:1px"></i><i style="top:-1px;left:25%;width:1px;height:6px"></i><i style="top:-1px;left:50%;width:1px;height:6px"></i><i style="top:-1px;left:75%;width:1px;height:6px"></i><i style="bottom:-1px;left:25%;width:1px;height:6px"></i><i style="bottom:-1px;left:50%;width:1px;height:6px"></i><i style="bottom:-1px;left:75%;width:1px;height:6px"></i></div>
+<svg class="ov" id="ov"></svg>
+<div id="tags"></div>
+<div class="copy">
+  <p class="kicker">ISO 286 limits and fits</p>
+  <h1>pressfit</h1>
+  <p class="sub">The numbers a machinist actually needs, from one command. Table-verified, zero dependencies.</p>
+  <p class="cmd"><b>$ pressfit H7/g6 25</b><span>pip install pressfit</span></p>
+</div>
+<div class="tb" id="tb"></div>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const D = await (await fetch("fit-data.json")).json();
+const W = 1280, H = 400, LIME = 0xC6F432;
+const host = document.getElementById("host");
+const renderer = new THREE.WebGLRenderer({ canvas: host.querySelector("canvas"), antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(2);
+renderer.setSize(W, H, false);
+renderer.setClearColor(0x000000, 0);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.95;
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+
+// ---- studio: warm key with shadow, cool rim, fill, fading floor, contact shadow, grid
+function radialTexture(inner, outer, size = 256, hold = 0) {
+  const c = document.createElement("canvas"); c.width = c.height = size;
+  const g = c.getContext("2d");
+  const grad = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+  grad.addColorStop(0, inner); if (hold > 0) grad.addColorStop(hold, inner); grad.addColorStop(1, outer);
+  g.fillStyle = grad; g.fillRect(0, 0, size, size);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const key = new THREE.DirectionalLight(0xfff0dc, 1.9);
+key.position.set(380, 620, 520); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 4; key.shadow.bias = -0.0004;
+Object.assign(key.shadow.camera, { left: -420, right: 420, top: 420, bottom: -420, near: 100, far: 1800 });
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xbcd0ff, 1.5); rim.position.set(-520, 300, -420); scene.add(rim);
+const rim2 = new THREE.DirectionalLight(LIME, 0.35); rim2.position.set(-300, 120, 500); scene.add(rim2);
+const fill = new THREE.DirectionalLight(0xffffff, 0.6); fill.position.set(200, -120, 600); scene.add(fill);
+const FLOOR_Y = -118;
+const floor = new THREE.Mesh(new THREE.CircleGeometry(1400, 72),
+  new THREE.MeshStandardMaterial({ color: 0x0d0d0f, roughness: 0.96, transparent: true, alphaMap: radialTexture("#ffffff", "#000000", 512, 0.2), envMapIntensity: 0.08 }));
+floor.rotation.x = -Math.PI / 2; floor.position.y = FLOOR_Y; floor.receiveShadow = true; scene.add(floor);
+const contact = new THREE.Mesh(new THREE.PlaneGeometry(620, 420),
+  new THREE.MeshBasicMaterial({ map: radialTexture("rgba(0,0,0,0.85)", "rgba(0,0,0,0)"), transparent: true, depthWrite: false }));
+contact.rotation.x = -Math.PI / 2; contact.position.set(20, FLOOR_Y + 0.6, 0); scene.add(contact);
+const gridPts = [];
+for (let v = -800; v <= 800; v += 50) gridPts.push(v, FLOOR_Y + 1.2, -800, v, FLOOR_Y + 1.2, 800, -800, FLOOR_Y + 1.2, v, 800, FLOOR_Y + 1.2, v);
+const grid = new THREE.BufferGeometry(); grid.setAttribute("position", new THREE.Float32BufferAttribute(gridPts, 3));
+scene.add(new THREE.LineSegments(grid, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.05 })));
+const ringPts = [];
+for (let r = 150; r <= 600; r += 150) for (let k = 0; k < 96; k++) {
+  const a0 = (k / 96) * Math.PI * 2, a1 = ((k + 1) / 96) * Math.PI * 2;
+  ringPts.push(20 + r * Math.cos(a0), FLOOR_Y + 1.4, r * Math.sin(a0), 20 + r * Math.cos(a1), FLOOR_Y + 1.4, r * Math.sin(a1));
+}
+const ring = new THREE.BufferGeometry(); ring.setAttribute("position", new THREE.Float32BufferAttribute(ringPts, 3));
+scene.add(new THREE.LineSegments(ring, new THREE.LineBasicMaterial({ color: LIME, transparent: true, opacity: 0.1 })));
+
+// ---- materials: machined steel shaft, cast steel housing, hatched section faces
+const steel = new THREE.MeshStandardMaterial({ color: 0xB6B9BE, roughness: 0.38, metalness: 0.92, envMapIntensity: 0.9 });
+const cast = new THREE.MeshStandardMaterial({ color: 0x46474C, roughness: 0.46, metalness: 0.8, envMapIntensity: 0.8 });
+function hatchTexture() {
+  const c = document.createElement("canvas"); c.width = c.height = 64;
+  const g = c.getContext("2d"); g.fillStyle = "#3a3a3f"; g.fillRect(0, 0, 64, 64);
+  g.strokeStyle = "rgba(255,255,255,0.42)"; g.lineWidth = 1.4;
+  for (let i = -64; i < 128; i += 12) { g.beginPath(); g.moveTo(i, 64); g.lineTo(i + 64, 0); g.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const hatchT = hatchTexture();
+const hatch = new THREE.MeshStandardMaterial({ map: hatchT, roughness: 0.7, metalness: 0.3, side: THREE.DoubleSide });
+
+// ---- geometry. Axis of the shaft is world x. R = bore radius (nominal).
+const R = 46;
+const group = new THREE.Group();
+scene.add(group);
+// housing: a flanged bearing housing, revolved around x and cut in half on the
+// plane z = 0 (the far half, z < 0, stays), so the lens looks into the bore.
+const hx0 = -62, hx1 = 62;                       // bore length along x
+const prof = [[R, hx0], [R, hx1], [86, hx1], [92, hx1 - 6], [92, hx0 + 42], [112, hx0 + 28], [116, hx0 + 18], [116, hx0 + 4], [112, hx0], [R, hx0]];
+function revolveX(profile, phi0, phi1, segs = 64) {
+  // LatheGeometry revolves (x=r, y=h) around y; rotate y -> x afterwards
+  const pts = profile.map(([r, h]) => new THREE.Vector2(r, h));
+  const g = new THREE.LatheGeometry(pts, segs, phi0, phi1 - phi0);
+  g.rotateZ(-Math.PI / 2);
+  return g;
+}
+// after rotateZ(-90°): lathe angle phi gives point (r sin phi, h, r cos phi) -> (h, -r sin phi, r cos phi).
+// The quarter y > 0, z > 0 (top, toward the lens) is phi in (3pi/2, 2pi); revolving
+// 0 .. 3pi/2 removes it, a quarter-section cutaway that opens the bore to view.
+const housing = new THREE.Mesh(revolveX(prof, 0, 3 * Math.PI / 2, 96), cast);
+housing.castShadow = housing.receiveShadow = true;
+group.add(housing);
+// section faces: the profile polygon laid flat on z = 0, above and below the bore
+function capShape(sign) {
+  const s = new THREE.Shape();
+  prof.forEach(([r, h], i) => { const x = h, y = sign * r; i ? s.lineTo(x, y) : s.moveTo(x, y); });
+  s.closePath();
+  const g = new THREE.ShapeGeometry(s);
+  const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / 24, uv.getY(i) / 24);
+  return g;
+}
+{ // two section faces: the top one on z = 0, the front one on y = 0
+  const top = new THREE.Mesh(capShape(1), hatch); top.position.z = 0.15; top.receiveShadow = true; group.add(top);
+  const front = new THREE.Mesh(capShape(1), hatch); front.rotateX(Math.PI / 2); front.position.y = -0.15; front.receiveShadow = true; group.add(front);
+}
+
+// stepped shaft: bearing seat through the bore, shoulder on the right, chamfers
+const sx0 = -150, sx1 = 118, shx = 196;         // seat from sx0 to sx1, shoulder to shx
+const shaftProf = [[0, sx0], [R - 4, sx0], [R, sx0 + 4], [R, sx1], [R + 16, sx1 + 1], [R + 16, shx - 5], [R + 11, shx], [0, shx]];
+const shaft = new THREE.Mesh(revolveX(shaftProf, 0, Math.PI * 2, 96), steel);
+shaft.castShadow = shaft.receiveShadow = true;
+group.add(shaft);
+// a centre drill mark and a flat key seat make it read as a machined part
+const flat = new THREE.Mesh(new THREE.BoxGeometry(60, 6, 14), new THREE.MeshStandardMaterial({ color: 0x9a9ca0, roughness: 0.5, metalness: 0.85 }));
+flat.position.set(shx - 44, R + 14, 0); group.add(flat);
+
+// ---- tolerance zones, exaggerated: 1 um -> k scene units, on the section plane
+const devs = [D.hole.es_um, D.hole.ei_um, D.shaft.es_um, D.shaft.ei_um];
+const k = 13 / Math.max(1, ...devs.map(Math.abs));
+const zoneMat = (color, opacity) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false, side: THREE.DoubleSide });
+function band(x0, x1, rA, rB, mat, outline) {
+  // a rectangle on each section face (the zone as a drawing shows it) plus a
+  // faint shell around the remaining three quarters of the bore
+  const g = new THREE.PlaneGeometry(x1 - x0, Math.abs(rB - rA));
+  const edge = new THREE.LineBasicMaterial({ color: outline, transparent: true, opacity: 0.9 });
+  const top = new THREE.Mesh(g, mat); top.position.set((x0 + x1) / 2, (rA + rB) / 2, 0.6); group.add(top);
+  const te = new THREE.LineSegments(new THREE.EdgesGeometry(g), edge); te.position.copy(top.position); te.position.z = 0.7; group.add(te);
+  const front = new THREE.Mesh(g, mat); front.rotateX(Math.PI / 2); front.position.set((x0 + x1) / 2, -0.6, (rA + rB) / 2); group.add(front);
+  const fe = new THREE.LineSegments(new THREE.EdgesGeometry(g), edge); fe.rotateX(Math.PI / 2); fe.position.copy(front.position); fe.position.y = -0.7; group.add(fe);
+  const shell = new THREE.Mesh(revolveX([[rA, x0], [rB, x0], [rB, x1], [rA, x1], [rA, x0]], 0, 3 * Math.PI / 2, 64), zoneMat(mat.color, mat.opacity * 0.3));
+  group.add(shell);
+}
+const holeMat = zoneMat(LIME, 0.5), shaftMat = zoneMat(0xffffff, 0.42);
+band(hx0, hx1, R + D.hole.ei_um * k, R + D.hole.es_um * k, holeMat, LIME);        // hole zone, in the housing wall
+band(sx0 + 4, sx1, R + D.shaft.ei_um * k, R + D.shaft.es_um * k, shaftMat, 0xffffff); // shaft zone, along the seat
+
+// ---- camera: low three-quarter from the front right, bore mouth toward the lens
+const camera = new THREE.PerspectiveCamera(22, W / H, 10, 5000);
+camera.position.set(360, 390, 720);
+camera.lookAt(90, -36, 0);
+camera.updateMatrixWorld();
+group.position.set(120, -6, 0);
+renderer.render(scene, camera);
+
+// ---- sheet annotations, projected from the 3D anchors
+const proj = (x, y, z) => { const v = new THREE.Vector3(x + group.position.x, y, z).project(camera); return [(v.x * 0.5 + 0.5) * W, (-v.y * 0.5 + 0.5) * H]; };
+const ov = document.getElementById("ov");
+const tags = document.getElementById("tags");
+const fmt = (v, d) => v.toFixed(d);
+const sgn = (v) => (v > 0 ? "+" : v < 0 ? "-" : "") + Math.abs(v).toString().replace(/^0$/, "0");
+const [hLo, hHi] = D.hole.limits_mm, [sLo, sHi] = D.shaft.limits_mm;
+const holeSpec = D.spec.split(" ")[1].split("/")[0], shaftSpec = D.spec.split("/")[1];
+const items = [
+  { id: "hole", a: proj(0, R + D.hole.es_um * k * 0.5, 0), html: `<span>HOLE ${holeSpec}</span><b>Ø${fmt(hHi, 4)} / ${fmt(hLo, 4)}</b><small>ES ${sgn(D.hole.es_um)}  EI ${sgn(D.hole.ei_um)} um</small>` },
+  { id: "shaft", a: proj(sx0 + 44, R + D.shaft.es_um * k * 0.5, 0), html: `<span>SHAFT ${shaftSpec}</span><b>Ø${fmt(sHi, 4)} / ${fmt(sLo, 4)}</b><small>es ${sgn(D.shaft.es_um)}  ei ${sgn(D.shaft.ei_um)} um</small>` },
+  { id: "fit", a: proj(hx0 + 10, -R + 2, 0), html: `<span>${D.kind.toUpperCase()}</span><b>${D.result.replace(/^\w+ /, "")}</b><small>${D.meaning}</small>` },
+];
+// fixed sheet positions: hole and shaft callouts above, fit callout below, each
+// leader runs from the tag's near edge to its anchor and none of them can cross
+const place = { hole: [800, 40], shaft: [500, 40], fit: [420, 322] };
+await document.fonts.ready;
+for (const it of items) {
+  tags.insertAdjacentHTML("beforeend", `<div class="tag" id="tag-${it.id}" style="left:${place[it.id][0]}px;top:${place[it.id][1]}px">${it.html}</div>`);
+  const r = document.getElementById(`tag-${it.id}`).getBoundingClientRect();
+  const [x, y] = it.a;
+  const fromY = y > r.bottom ? r.bottom : r.top;
+  const fromX = Math.min(Math.max(x, r.left + 12), r.right - 12);
+  ov.insertAdjacentHTML("beforeend", `<line x1="${fromX}" y1="${fromY}" x2="${x}" y2="${y}"></line><circle cx="${x}" cy="${y}" r="3.2"></circle>`);
+}
+// diameter dimension across the bearing seat, drawing style: extension lines,
+// a vertical dimension line with arrowheads, the nominal size and fit class
+{
+  const xd = sx0 + 2;
+  const [tx, ty] = proj(xd, R, 0), [bx, by] = proj(xd, -R, 0);
+  const dx = Math.min(tx, bx) - 58;
+  const arrow = (x, y, up) => `<path class="arrow" d="M${x},${y} l${up ? -3.2 : -3.2},${up ? 10 : -10} l6.4,0 z"></path>`;
+  ov.insertAdjacentHTML("beforeend",
+    `<line x1="${tx - 4}" y1="${ty}" x2="${dx - 8}" y2="${ty}"></line><line x1="${bx - 4}" y1="${by}" x2="${dx - 8}" y2="${by}"></line>` +
+    `<line class="dim" x1="${dx}" y1="${ty}" x2="${dx}" y2="${by}"></line>${arrow(dx, ty, true)}${arrow(dx, by, false)}` +
+    `<text x="${dx - 10}" y="${(ty + by) / 2 + 5}" text-anchor="end">Ø${D.size_mm} ${holeSpec}/${shaftSpec}</text>`);
+}
+// zone note by the hole zone
+{
+  document.body.insertAdjacentHTML("beforeend", `<div class="note" style="left:420px;top:304px">tolerance zones exaggerated, not to scale</div>`);
+}
+// title block
+document.getElementById("tb").innerHTML = `
+  <div class="wide"><small>Title</small><b>SHAFT IN BEARING HOUSING, SECTION A-A</b></div>
+  <div class="lime"><small>Fit</small><b>${D.spec}</b></div>
+  <div><small>Material</small><b>STEEL, MACHINED</b></div>
+  <div><small>Units</small><b>mm, deviations um</b></div>
+  <div><small>Scale</small><b>NTS, zones exaggerated</b></div>
+  <div><small>Standard</small><b>ISO 286-1, hole basis</b></div>
+  <div><small>Drawn by</small><b>V. SANGHVI</b></div>
+  <div><small>Sheet</small><b>1 OF 1 · pressfit ${D.version}</b></div>`;
+document.body.dataset.ready = "1";
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "pressfit-readme-banner",
+  "private": true,
+  "description": "Renders ../banner.png from scene.html with headless Chromium. npm install, then node render.js",
+  "scripts": {
+    "render": "node render.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.62.1"
+  }
+}
