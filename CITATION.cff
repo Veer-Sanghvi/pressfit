@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "pressfit: ISO 286 limits and fits from the terminal"
+abstract: "Zero-dependency Python package and CLI for ISO 286 hole-basis limits and fits, with a test suite built from published fit-table rows."
+authors:
+  - family-names: Sanghvi
+    given-names: Veer
+version: 0.1.0
+repository-code: "https://github.com/Veer-Sanghvi/pressfit"
+url: "https://pypi.org/project/pressfit/"
+license: MIT
+keywords:
+  - ISO 286
+  - limits and fits
+  - tolerances
+  - machining

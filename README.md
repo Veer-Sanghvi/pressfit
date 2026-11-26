@@ -58,6 +58,17 @@ This package implements the ISO 286 fit system from its published derivation for
 - Values are checked against published references, not against a purchased copy of the current standard revision.
 - Temperature, surface finish, form error, and material behavior all move real fits; this tool gives the geometric limits, and engineering judgment does the rest.
 
+## Related research
+
+Each line says what the paper covers and where it touches pressfit. None of them claims pressfit extends it.
+
+1. [Truman and Booker (2007). Analysis of a shrink-fit failure on a gear hub/shaft assembly. Engineering Failure Analysis.](https://doi.org/10.1016/j.engfailanal.2006.03.008) A real failure case driven by interference-fit stresses, the downstream consequence of the fit class pressfit reports.
+2. [Strozzi et al. (2011). Normalization of the stress concentrations at the rounded edges of a shaft-hub interference fit. The Journal of Strain Analysis for Engineering Design.](https://doi.org/10.1177/0309324711403845) Turns interference-fit edge stresses into design charts, the next calculation after pressfit gives the interference range.
+3. [Croccolo et al. (2012). Normalization of the stress concentrations at the rounded edges of a shaft-hub interference fit: extension to the case of a hollow shaft. The Journal of Strain Analysis for Engineering Design.](https://doi.org/10.1177/0309324712439982) Extends the same charts to hollow shafts, a common case for press-fit parts.
+4. [Saeed et al. (2023). Artificial Intelligence Techniques for Improving Cylindrical Shrink-Fit Shaft-Hub Couplings. Proceedings of the Design Society.](https://doi.org/10.1017/pds.2023.65) Recent work on automating shaft-hub fit design, the same task pressfit speeds up for standard ISO fits.
+
+To cite this repository, GitHub reads [`CITATION.cff`](CITATION.cff).
+
 ---
 
 Veer Sanghvi · Mechanical Engineering, Wentworth Institute of Technology · [portfolio](https://veer-sanghvi.github.io/)
