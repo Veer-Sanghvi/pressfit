@@ -221,8 +221,8 @@ const sgn = (v) => (v > 0 ? "+" : v < 0 ? "-" : "") + Math.abs(v).toString().rep
 const [hLo, hHi] = D.hole.limits_mm, [sLo, sHi] = D.shaft.limits_mm;
 const holeSpec = D.spec.split(" ")[1].split("/")[0], shaftSpec = D.spec.split("/")[1];
 const items = [
-  { id: "hole", a: proj(0, R + D.hole.es_um * k * 0.5, 0), html: `<span>HOLE ${holeSpec}</span><b>Ø${fmt(hHi, 4)} / ${fmt(hLo, 4)}</b><small>ES ${sgn(D.hole.es_um)}  EI ${sgn(D.hole.ei_um)} um</small>` },
-  { id: "shaft", a: proj(sx0 + 44, R + D.shaft.es_um * k * 0.5, 0), html: `<span>SHAFT ${shaftSpec}</span><b>Ø${fmt(sHi, 4)} / ${fmt(sLo, 4)}</b><small>es ${sgn(D.shaft.es_um)}  ei ${sgn(D.shaft.ei_um)} um</small>` },
+  { id: "hole", a: proj(0, R + D.hole.es_um * k * 0.5, 0), html: `<span>HOLE ${holeSpec}</span><b>Ø${fmt(hHi, 4)} / ${fmt(hLo, 4)}</b><small>ES ${sgn(D.hole.es_um)}  EI ${sgn(D.hole.ei_um)} µm</small>` },
+  { id: "shaft", a: proj(sx0 + 44, R + D.shaft.es_um * k * 0.5, 0), html: `<span>SHAFT ${shaftSpec}</span><b>Ø${fmt(sHi, 4)} / ${fmt(sLo, 4)}</b><small>es ${sgn(D.shaft.es_um)}  ei ${sgn(D.shaft.ei_um)} µm</small>` },
   { id: "fit", a: proj(hx0 + 10, -R + 2, 0), html: `<span>${D.kind.toUpperCase()}</span><b>${D.result.replace(/^\w+ /, "")}</b><small>${D.meaning}</small>` },
 ];
 // fixed sheet positions: hole and shaft callouts above, fit callout below, each
@@ -258,7 +258,7 @@ document.getElementById("tb").innerHTML = `
   <div class="wide"><small>Title</small><b>SHAFT IN BEARING HOUSING, SECTION A-A</b></div>
   <div class="lime"><small>Fit</small><b>${D.spec}</b></div>
   <div><small>Material</small><b>STEEL, MACHINED</b></div>
-  <div><small>Units</small><b>mm, deviations um</b></div>
+  <div><small>Units</small><b>mm, deviations µm</b></div>
   <div><small>Scale</small><b>NTS, zones exaggerated</b></div>
   <div><small>Standard</small><b>ISO 286-1, hole basis</b></div>
   <div><small>Drawn by</small><b>V. SANGHVI</b></div>

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/readme/banner.png" alt="Section view of a steel shaft in a bearing housing with its ISO 286 tolerance zones drawn exaggerated and labelled: hole 25.0210 / 25.0000 mm, shaft 24.9930 / 24.9800 mm, clearance 7 to 41 um" width="100%">
+  <img src="assets/readme/banner.png" alt="Section view of a steel shaft in a bearing housing with its ISO 286 tolerance zones drawn exaggerated and labelled: hole 25.0210 / 25.0000 mm, shaft 24.9930 / 24.9800 mm, clearance 7 to 41 micrometres" width="100%">
 </p>
 
 # pressfit
@@ -70,7 +70,7 @@ All ten ISO/ANSI preferred hole-basis fits at 25 mm, deviations in um (upper / l
 <!-- /generated:fits -->
 
 <p align="center">
-  <img src="assets/readme/zones.svg" alt="Tolerance-zone chart of the ten preferred hole-basis fits at 25 mm: the hole H zone above the zero line and each shaft zone where ISO 286 places it, vertical axis in um" width="100%">
+  <img src="assets/readme/zones.svg" alt="Tolerance-zone chart of the ten preferred hole-basis fits at 25 mm: the hole H zone above the zero line and each shaft zone where ISO 286 places it, vertical axis in micrometres" width="100%">
 </p>
 
 The table and the chart are written by [`assets/readme/build.py`](assets/readme/build.py), which imports the package and runs it; nothing in them is typed by hand.

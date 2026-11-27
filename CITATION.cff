@@ -6,6 +6,7 @@ abstract: "Zero-dependency Python package and CLI for ISO 286 hole-basis limits 
 authors:
   - family-names: Sanghvi
     given-names: Veer
+    orcid: "https://orcid.org/0009-0000-0375-0702"
 version: 0.1.0
 repository-code: "https://github.com/Veer-Sanghvi/pressfit"
 url: "https://pypi.org/project/pressfit/"
