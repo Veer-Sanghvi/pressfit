@@ -2,7 +2,7 @@
   <img src="assets/readme/banner.png" alt="Section view of a steel shaft in a bearing housing with its ISO 286 tolerance zones drawn exaggerated and labelled: hole 25.0210 / 25.0000 mm, shaft 24.9930 / 24.9800 mm, clearance 7 to 41 micrometres" width="100%">
 </p>
 
-# pressfit
+<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/wordmark-dark.png"><img src="assets/readme/wordmark-light.png" alt="pressfit" height="56"></picture></h1>
 
 ISO 286 limits and fits without the ad-covered web calculator. One command, the numbers a machinist actually needs, zero dependencies.
 
